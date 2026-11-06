@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#16a34a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>CartWise App · Smart grocery basket optimiser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="app.css" />
+<style>@media (max-width:900px){.cw-bot-btn{bottom:84px!important;width:52px!important;height:52px!important;font-size:22px!important}}</style>
+</head>
+<body>
+
+<aside class="side">
+  <a class="logo" href="../index.html"><i>🛒</i>CartWise</a>
+  <h1>AI that finds your cheapest, healthiest grocery basket.</h1>
+  <p>Try it: type a list like <b>"2 doodh, 1kg aloo, bread, eggs, maggi, coke"</b> and press <b>Add</b>.</p>
+  <ul>
+    <li>🧺 Whole-basket optimiser across 4 stores</li>
+    <li>🚚 Delivery fees &amp; free-delivery thresholds included</li>
+    <li>💚 Health score with one-tap healthier swaps</li>
+    <li>📊 Spending analytics, price trends &amp; forecasts</li>
+    <li>🔔 Price-drop alerts · 🤖 Cara chat assistant</li>
+  </ul>
+  <p><a href="../index.html">← Back to website</a> · <a href="../campaign.html">#ShopSmartChallenge</a></p>
+</aside>
+
+<div class="device"><div class="app">
+  <div class="ahead">
+    <div class="r"><h2>🛒 CartWise</h2><span class="pill" id="hCount">0 items</span></div>
+    <div class="sum">
+      <div><small>Best basket total</small><b id="hTotal">₹0</b></div>
+      <div class="sv"><small>You save</small><b id="hSave">₹0</b></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- LIST -->
+    <section class="tab on" id="t-list">
+      <div class="card">
+        <h3>✍️ Type your list <small>English or Hinglish</small></h3>
+        <textarea id="nl" placeholder="e.g. 2 doodh, 1kg aloo, bread, eggs, maggi, coke"></textarea>
+        <div class="brow">
+          <button class="btn bp" id="addNl">✨ Add with AI</button>
+          <button class="btn bo" id="sample">📋 Sample list</button>
+        </div>
+        <div id="nlMsg"></div>
+      </div>
+      <div class="card">
+        <div class="srchw">
+          <input class="srch" id="srch" placeholder="🔍 Search 36 products…" autocomplete="off" />
+          <div class="res" id="res" hidden></div>
+        </div>
+        <div class="chips" id="quick"></div>
+      </div>
+      <div class="card">
+        <h3>🧺 My list <small id="clr" style="cursor:pointer;color:#ef4444">Clear all</small></h3>
+        <div id="list"></div>
+      </div>
+      <button class="btn bp" style="width:100%;padding:14px;font-size:15px" onclick="go('compare')">Find my cheapest basket →</button>
+    </section>
+
+    <!-- COMPARE -->
+    <section class="tab" id="t-compare">
+      <div class="big" id="bigCard"></div>
+      <div class="card">
+        <h3>⚙️ Optimiser settings</h3>
+        <div class="seg" id="maxSeg">
+          <button data-v="1">1 store</button><button data-v="2" class="on">Up to 2</button><button data-v="3">Up to 3</button>
+        </div>
+        <div class="stg" id="storeToggles"></div>
+      </div>
+      <div class="card"><h3>🏆 Your best plan <small id="planMeta"></small></h3><div id="plan"></div>
+        <div class="brow"><button class="btn bp" id="savePlan">✅ Save plan</button><button class="btn bo" id="sharePlan">📤 Share</button></div>
+      </div>
+      <div class="card"><h3>📊 Single-store totals <small>incl. delivery</small></h3><div id="ranks"></div></div>
+    </section>
+
+    <!-- HEALTH -->
+    <section class="tab" id="t-health">
+      <div class="card"><h3>💚 Basket health score</h3><div class="gauge" id="gauge"></div></div>
+      <div class="card"><h3>🔄 Smart swaps <small id="swapCount"></small></h3><div id="swaps"></div></div>
+      <div class="card"><h3>🥗 Category breakdown</h3><div id="hcat"></div></div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="tab" id="t-insights">
+      <div class="card"><h3>💸 Spend by category</h3><div id="cats"></div></div>
+      <div class="card"><h3>📈 Price trend &amp; AI forecast</h3>
+        <select class="s" id="trendSel"></select>
+        <svg id="chart" viewBox="0 0 340 170" width="100%"></svg>
+        <div class="legend" id="legend"></div>
+        <div id="forecast"></div>
+      </div>
+      <div class="card"><h3>🔔 Price-drop alerts</h3>
+        <div class="alrow"><select class="s" id="alItem"></select><input id="alPrice" type="number" placeholder="₹ target" /><button class="btn bp" id="alAdd">+</button></div>
+        <div id="alerts" style="margin-top:8px"></div>
+      </div>
+      <div class="card"><h3>🏦 Savings tracker <small id="totSaved"></small></h3><div id="hist"></div></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <nav class="nav">
+    <button class="on" data-t="list"><i>📝</i>List</button>
+    <button data-t="compare"><i>⚖️</i>Compare</button>
+    <button data-t="health"><i>💚</i>Healthy<span class="badge" id="swBadge" hidden></span></button>
+    <button data-t="insights"><i>📊</i>Insights</button>
+  </nav>
+</div></div>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+<script src="../chatbot.js" data-base="../"></script>
+</body>
+</html>

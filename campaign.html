@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>#ShopSmartChallenge · CartWise social campaign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .chero{padding:80px 0;background:linear-gradient(135deg,#0f172a 0%,#14532d 60%,#0d9488 100%);color:#fff;text-align:center;position:relative;overflow:hidden}
+  .chero h1{font-size:64px;letter-spacing:-2px;line-height:1.05;margin:18px 0}
+  .chero p{font-size:19px;color:#cbd5e1;max-width:680px;margin:0 auto}
+  .chero .cta{display:flex;gap:14px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+  .float{position:absolute;font-size:44px;opacity:.25;animation:fl 6s ease-in-out infinite}
+  @keyframes fl{50%{transform:translateY(-20px) rotate(8deg)}}
+  .timer{display:flex;gap:14px;justify-content:center;margin-top:36px}
+  .timer div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px 18px;min-width:84px}
+  .timer b{font-size:30px;display:block}.timer small{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+
+  .rules{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .rule{border:1px solid var(--line);border-radius:22px;padding:26px;text-align:center}
+  .rule .n{font-size:36px;margin-bottom:8px}.rule h3{font-size:17px;margin-bottom:6px}.rule p{color:var(--mut);font-size:14.5px}
+
+  .plat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .platlabel{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:18px}
+
+  /* instagram mock */
+  .ig{background:#fff;border:1px solid #dbdbdb;border-radius:18px;overflow:hidden;max-width:520px;box-shadow:0 20px 40px rgba(15,23,42,.08)}
+  .ig-prof{display:flex;gap:22px;padding:22px;align-items:center}
+  .ig-av{width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(#f59e0b,#ef4444,#d946ef,#f59e0b)}
+  .ig-av div{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#16a34a,#0d9488);border:3px solid #fff;display:grid;place-items:center;font-size:34px}
+  .ig-prof h4{font-size:18px;display:flex;align-items:center;gap:6px}
+  .ig-stats{display:flex;gap:20px;font-size:14px;margin:6px 0}
+  .ig-bio{font-size:13.5px;color:#262626;line-height:1.45}
+  .ig-hl{display:flex;gap:16px;padding:0 22px 16px;overflow-x:auto}
+  .ig-hl div{text-align:center;font-size:11.5px;flex:none}
+  .ig-hl span{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid #dbdbdb;font-size:24px;margin-bottom:4px;background:#fafafa}
+  .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-top:1px solid #dbdbdb}
+  .post{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px;color:#fff;cursor:pointer;position:relative}
+  .post b{font-size:15px;line-height:1.15}.post small{font-size:10px;opacity:.9;margin-top:4px}
+  .post .e{font-size:26px;margin-bottom:4px}
+  .post:hover::after{content:"♥ " attr(data-l);position:absolute;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;font-weight:700}
+
+  .igpost{background:#fff;border:1px solid #dbdbdb;border-radius:18px;overflow:hidden;max-width:520px;margin-top:26px}
+  .igp-h{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:600;font-size:14px}
+  .igp-h i{font-style:normal;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#0d9488);display:grid;place-items:center}
+  .igp-img{aspect-ratio:1;background:linear-gradient(160deg,#16a34a,#0d9488 55%,#0f172a);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:40px}
+  .igp-img small{letter-spacing:3px;font-weight:700;opacity:.8}
+  .igp-img h3{font-size:44px;line-height:1.05;margin:14px 0;letter-spacing:-1px}
+  .igp-img .pill{background:#fff;color:#16a34a;font-weight:800;padding:8px 16px;border-radius:999px;align-self:flex-start;margin-top:10px}
+  .igp-act{display:flex;gap:16px;padding:12px 14px 4px;font-size:22px}
+  .igp-act span{cursor:pointer;transition:.15s}.igp-act span:active{transform:scale(1.3)}
+  .igp-cap{padding:4px 14px 16px;font-size:14px;line-height:1.5}
+  .hash{color:#00376b}
+
+  /* x mock */
+  .x{background:#000;color:#e7e9ea;border-radius:18px;max-width:560px;overflow:hidden;box-shadow:0 20px 40px rgba(15,23,42,.15)}
+  .tw{display:flex;gap:12px;padding:16px;border-bottom:1px solid #2f3336}
+  .tw .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#0d9488);display:grid;place-items:center;flex:none;font-size:20px}
+  .tw .nm{font-size:15px}.tw .nm b{color:#fff}.tw .nm span{color:#71767b}
+  .tw p{font-size:15px;line-height:1.45;margin:4px 0 10px;white-space:pre-line}
+  .tw .hash{color:#1d9bf0}
+  .tw .card{border:1px solid #2f3336;border-radius:16px;overflow:hidden;margin-bottom:10px}
+  .tw .card .im{height:170px;background:linear-gradient(135deg,#16a34a,#0d9488);display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff;text-align:center;padding:20px}
+  .tw .card div.t{padding:10px 12px;font-size:13.5px;color:#71767b}
+  .tw .acts{display:flex;justify-content:space-between;color:#71767b;font-size:13.5px;max-width:420px}
+  .tw .acts span{cursor:pointer}.tw .acts span:hover{color:#1d9bf0}
+  .poll div{border:1px solid #1d9bf0;border-radius:999px;padding:8px 14px;margin:6px 0;color:#1d9bf0;font-weight:600;cursor:pointer;position:relative;overflow:hidden;font-size:14px}
+  .poll div i{position:absolute;inset:0;background:rgba(29,155,240,.18);width:0;transition:.6s}
+  .poll div span{position:relative}
+
+  /* calendar & kpi */
+  .cal{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .wk{border-radius:20px;padding:24px;background:#fff;border:1px solid var(--line)}
+  .wk small{font-weight:700;color:var(--g);letter-spacing:1px}
+  .wk h3{font-size:18px;margin:6px 0 10px}
+  .wk ul{list-style:none;font-size:14px;color:#334155}.wk li{padding:5px 0;border-bottom:1px dashed var(--line)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .kpi{background:#1e293b;border:1px solid #334155;border-radius:20px;padding:24px}
+  .kpi b{font-size:34px;display:block;background:linear-gradient(135deg,#4ade80,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .kpi p{color:#cbd5e1;font-size:14px}.kpi small{color:#64748b;font-size:12.5px}
+
+  .share{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .sbtn{padding:13px 22px;border-radius:999px;font-weight:600;color:#fff;border:0;cursor:pointer;font-size:15px;font-family:inherit}
+  @media (max-width:960px){.chero h1{font-size:40px}.rules,.cal,.kpis{grid-template-columns:1fr 1fr}.plat{grid-template-columns:1fr}}
+  @media (max-width:560px){.rules,.cal,.kpis{grid-template-columns:1fr}.timer div{min-width:64px;padding:10px}}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a href="index.html" class="logo"><i>🛒</i>CartWise</a>
+    <ul id="menu">
+      <li><a href="#how">How to join</a></li>
+      <li><a href="#social">Instagram &amp; X</a></li>
+      <li><a href="#plan">Campaign plan</a></li>
+      <li><a href="index.html">Main website</a></li>
+    </ul>
+    <a href="#signup" class="btn btn-p">Join challenge →</a>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<header class="chero">
+  <span class="float" style="top:12%;left:8%">🥦</span><span class="float" style="top:60%;left:14%;animation-delay:1s">🍌</span>
+  <span class="float" style="top:20%;right:10%;animation-delay:2s">🛒</span><span class="float" style="top:65%;right:12%;animation-delay:.5s">💰</span>
+  <div class="wrap">
+    <span class="tag" style="background:rgba(255,255,255,.15);color:#fff">📣 Social media campaign · Instagram &amp; X</span>
+    <h1>#ShopSmart<span style="color:#4ade80">Challenge</span></h1>
+    <p>Save ₹500 on your groceries this December using CartWise. Share your savings, tag 3 friends and win <b>₹5,000 grocery vouchers</b>. Smart shoppers, this one's for you.</p>
+    <div class="timer" id="timer"><div><b>--</b><small>days</small></div><div><b>--</b><small>hours</small></div><div><b>--</b><small>mins</small></div><div><b>--</b><small>secs</small></div></div>
+    <div class="cta">
+      <a href="#signup" class="btn btn-p">🏆 Join the challenge</a>
+      <a href="app/index.html" class="btn btn-o">Try the app</a>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sh"><span class="tag">How to take part</span><h2>4 steps. 31 days. ₹500 saved.</h2></div>
+    <div class="rules">
+      <div class="rule"><div class="n">📲</div><h3>1. Open CartWise</h3><p>Use the free web app and type your weekly grocery list.</p></div>
+      <div class="rule"><div class="n">💸</div><h3>2. Save money</h3><p>Follow the cheapest-basket plan and the healthy swaps.</p></div>
+      <div class="rule"><div class="n">📸</div><h3>3. Post your savings</h3><p>Share a screenshot on Instagram or X with <b>#ShopSmartChallenge</b>.</p></div>
+      <div class="rule"><div class="n">🏆</div><h3>4. Win prizes</h3><p>Top 10 savers win vouchers. Weekly winners are featured on our page.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="social" class="features">
+  <div class="wrap">
+    <div class="sh"><span class="tag">Live on social</span><h2>Follow us on Instagram &amp; X</h2><p>Daily deals, savings tips, polls and weekly winners. Like, comment and share to boost your challenge score.</p></div>
+    <div class="plat">
+      <div>
+        <div class="platlabel">📸 Instagram · @cartwise.in</div>
+        <div class="ig">
+          <div class="ig-prof">
+            <div class="ig-av"><div>🛒</div></div>
+            <div>
+              <h4>cartwise.in <span style="color:#0095f6">✔</span></h4>
+              <div class="ig-stats"><span><b>48</b> posts</span><span><b id="igf">12.4K</b> followers</span><span><b>210</b> following</span></div>
+              <div class="ig-bio"><b>CartWise · AI Grocery Saver</b><br>🧺 Cheapest basket across 4 apps<br>💚 Healthier swaps · 📊 Savings analytics<br>🏆 Join #ShopSmartChallenge 👇</div>
+              <button class="btn btn-p" style="padding:7px 18px;font-size:13px;margin-top:8px" onclick="follow(this,'igf')">Follow</button>
+            </div>
+          </div>
+          <div class="ig-hl"><div><span>🏆</span>Challenge</div><div><span>💡</span>Tips</div><div><span>🔥</span>Deals</div><div><span>💚</span>Swaps</div><div><span>🎤</span>Events</div><div><span>⭐</span>Winners</div></div>
+          <div class="ig-grid">
+            <div class="post" data-l="2.1K" style="background:linear-gradient(135deg,#16a34a,#0d9488)"><div class="e">🏆</div><b>#ShopSmart<br>Challenge</b><small>Starts 1 Dec</small></div>
+            <div class="post" data-l="1.4K" style="background:#0f172a"><div class="e">💸</div><b>Same milk.<br>₹6 cheaper.</b><small>Swipe →</small></div>
+            <div class="post" data-l="980" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><div class="e">🍞</div><b>White → Brown</b><small>Swap of the week</small></div>
+            <div class="post" data-l="3.2K" style="background:linear-gradient(135deg,#7c3aed,#2563eb)"><div class="e">🚀</div><b>Launch Night</b><small>20 Nov · 6 PM</small></div>
+            <div class="post" data-l="1.1K" style="background:#dcfce7;color:#14532d"><div class="e">📊</div><b>You overpay<br>18% a week</b><small>Here's why</small></div>
+            <div class="post" data-l="870" style="background:linear-gradient(135deg,#0d9488,#0f172a)"><div class="e">🧠</div><b>Workshop</b><small>27 Nov · Room 27.309</small></div>
+            <div class="post" data-l="2.6K" style="background:linear-gradient(135deg,#ec4899,#f59e0b)"><div class="e">🎁</div><b>Win ₹5,000</b><small>Vouchers</small></div>
+            <div class="post" data-l="760" style="background:#fef3c7;color:#78350f"><div class="e">🗣️</div><b>"2 doodh,<br>1kg aloo"</b><small>We get it</small></div>
+            <div class="post" data-l="1.9K" style="background:linear-gradient(135deg,#16a34a,#84cc16)"><div class="e">⭐</div><b>Week 1 winner<br>saved ₹742</b><small>Congrats Riya!</small></div>
+          </div>
+        </div>
+
+        <div class="igpost">
+          <div class="igp-h"><i>🛒</i>cartwise.in <span style="color:#8e8e8e;font-weight:400">· Sponsored</span><span style="margin-left:auto">•••</span></div>
+          <div class="igp-img">
+            <small>DECEMBER CHALLENGE</small>
+            <h3>Save ₹500.<br>Win ₹5,000.</h3>
+            <div style="font-size:17px;opacity:.9">Let AI build your cheapest grocery basket across BigBasket, Blinkit, JioMart &amp; DMart.</div>
+            <div class="pill">#ShopSmartChallenge</div>
+          </div>
+          <div class="igp-act"><span id="heart" onclick="like()">🤍</span><span>💬</span><span onclick="shareX()">📤</span><span style="margin-left:auto">🔖</span></div>
+          <div class="igp-cap"><b><span id="likes">2,148</span> likes</b><br><b>cartwise.in</b> Your groceries are costing you more than they should. 😳 This December, let CartWise AI find your cheapest basket and healthier swaps. Save ₹500, post your screenshot, tag 3 friends 👇<br>
+            <span class="hash">#ShopSmartChallenge #CartWise #SaveMoney #StudentLife #HealthyEating #AIforGood #SmartShopping</span><br>
+            <span style="color:#8e8e8e">View all 186 comments</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="platlabel">𝕏 X (Twitter) · @CartWiseIN</div>
+        <div class="x">
+          <div class="tw"><div class="av">🛒</div><div>
+            <div class="nm"><b>CartWise</b> <span style="color:#1d9bf0">✔</span> <span>@CartWiseIN · 2h</span></div>
+            <p>We compared a 15-item grocery list across 4 apps. 🧵
+
+The same basket cost anywhere from ₹1,702 to ₹2,014.
+
+That's ₹312 difference. Every. Single. Week. 👇</p>
+            <div class="card"><div class="im">₹1,702 vs ₹2,014<br><span style="font-size:15px;font-weight:500">Same 15 items · 4 apps</span></div><div class="t">cartwise.in · AI that finds your cheapest basket</div></div>
+            <div class="acts"><span>💬 214</span><span onclick="this.textContent='🔁 '+(+this.dataset.n+1)" data-n="1203">🔁 1.2K</span><span onclick="this.textContent='❤️ 4.9K'">🤍 4.8K</span><span>📊 182K</span></div>
+          </div></div>
+          <div class="tw"><div class="av">🛒</div><div>
+            <div class="nm"><b>CartWise</b> <span style="color:#1d9bf0">✔</span> <span>@CartWiseIN · 2h</span></div>
+            <p>2/ Why? Delivery fees + free-delivery thresholds + price gaps per item.
+
+CartWise AI checks every combination and tells you: "Buy 8 items on JioMart, 4 on DMart." Done. ✅</p>
+            <div class="acts"><span>💬 48</span><span>🔁 320</span><span>🤍 1.6K</span><span>📊 64K</span></div>
+          </div></div>
+          <div class="tw"><div class="av">🛒</div><div>
+            <div class="nm"><b>CartWise</b> <span style="color:#1d9bf0">✔</span> <span>@CartWiseIN · 2h</span></div>
+            <p>3/ 🏆 Join the <span class="hash">#ShopSmartChallenge</span>: save ₹500 in December, post your screenshot, win ₹5,000 vouchers.
+
+Quick poll: how much do you spend on groceries a month? 👇</p>
+            <div class="poll" id="poll">
+              <div data-p="18"><i></i><span>Under ₹3,000</span></div>
+              <div data-p="41"><i></i><span>₹3,000 – ₹8,000</span></div>
+              <div data-p="29"><i></i><span>₹8,000 – ₹15,000</span></div>
+              <div data-p="12"><i></i><span>Above ₹15,000</span></div>
+            </div>
+            <div style="color:#71767b;font-size:13px;margin:6px 0 10px">2,931 votes · 2 days left</div>
+            <div class="acts"><span>💬 96</span><span>🔁 540</span><span>🤍 2.3K</span><span>📊 91K</span></div>
+          </div></div>
+          <div class="tw" style="border:0"><div class="av" style="background:#f59e0b">R</div><div>
+            <div class="nm"><b>Riya 🎓</b> <span>@riya_spends_less · 1h</span></div>
+            <p>Week 1 of <span class="hash">#ShopSmartChallenge</span> and I already saved ₹742 😭 the brown bread swap was cheaper than I thought. @CartWiseIN you're a lifesaver</p>
+            <div class="acts"><span>💬 12</span><span>🔁 88</span><span>🤍 640</span><span>📊 9K</span></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="share">
+      <button class="sbtn" style="background:#000" onclick="shareX()">𝕏 Share on X</button>
+      <button class="sbtn" style="background:linear-gradient(45deg,#f59e0b,#ef4444,#d946ef)" onclick="copyCaption()">📸 Copy Instagram caption</button>
+      <button class="sbtn" style="background:#ff4500" onclick="shareReddit()">👽 Post on Reddit</button>
+      <button class="sbtn" style="background:#25d366" onclick="shareWA()">💬 WhatsApp a friend</button>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <div class="sh"><span class="tag">Campaign strategy</span><h2>4-week content calendar</h2><p>Target audience: students and young professionals (18–30) in Indian cities who order groceries online.</p></div>
+    <div class="cal">
+      <div class="wk"><small>WEEK 1 · AWARENESS</small><h3>"You're overpaying"</h3><ul><li>📊 Price-gap infographic carousel</li><li>🧵 X thread: 4 apps compared</li><li>🎥 Reel: same list, 4 prices</li><li>📍 Launch Night RSVP push</li></ul></div>
+      <div class="wk"><small>WEEK 2 · ENGAGEMENT</small><h3>Polls &amp; quizzes</h3><ul><li>🗳️ X poll: monthly grocery spend</li><li>❓ IG story quiz: guess the cheaper store</li><li>💚 Swap of the week</li><li>🧠 Workshop invite (Room 27.309)</li></ul></div>
+      <div class="wk"><small>WEEK 3 · CHALLENGE</small><h3>#ShopSmartChallenge</h3><ul><li>🏆 Challenge launch post (paid boost)</li><li>🤝 3 student micro-influencers</li><li>🔁 Repost user screenshots</li><li>⭐ Weekly winner reveal</li></ul></div>
+      <div class="wk"><small>WEEK 4 · CONVERSION</small><h3>Join &amp; stay</h3><ul><li>🎁 "3 months Plus free" student offer</li><li>📈 Savings leaderboard</li><li>💬 Testimonials &amp; UGC reel</li><li>🔗 Link-in-bio → app sign-up</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap">
+    <div class="sh"><span class="tag" style="background:#14532d;color:#86efac">Measuring success</span><h2>Campaign KPIs &amp; targets</h2><p>Tracked weekly with Instagram Insights, X Analytics and UTM links into the CartWise app.</p></div>
+    <div class="kpis">
+      <div class="kpi"><b>250K</b><p>Total reach</p><small>Impressions across IG + X</small></div>
+      <div class="kpi"><b>6%</b><p>Engagement rate</p><small>Likes, comments, shares and saves ÷ reach</small></div>
+      <div class="kpi"><b>3,000</b><p>Challenge participants</p><small>Posts with #ShopSmartChallenge</small></div>
+      <div class="kpi"><b>10,000</b><p>App sign-ups</p><small>4% click-to-sign-up conversion</small></div>
+    </div>
+    <p class="note">Budget: ₹25,000 (₹10K paid boosts · ₹8K influencers · ₹5K prizes top-up · ₹2K design). Targets are planning estimates.</p>
+  </div>
+</section>
+
+<section id="signup" class="join">
+  <div class="wrap">
+    <div>
+      <span class="tag" style="background:#14532d;color:#86efac">🏆 Join now</span>
+      <h2>Take the #ShopSmartChallenge</h2>
+      <p>Register to get your challenge tracker, weekly savings tips and a shot at ₹5,000 in grocery vouchers.</p>
+      <div class="count">🔥 <b id="parts">1,204</b> participants so far</div>
+    </div>
+    <form class="form" id="chForm">
+      <label>Full name<input required name="name" placeholder="Rahul Verma" /></label>
+      <div class="row">
+        <label>Instagram / X handle<input required name="handle" placeholder="@rahul.saves" /></label>
+        <label>Platform<select name="platform"><option>Instagram</option><option>X (Twitter)</option><option>Both</option></select></label>
+      </div>
+      <label>Email<input required type="email" name="email" placeholder="rahul@college.edu" /></label>
+      <label>Monthly savings goal<select name="goal"><option>₹500</option><option>₹1,000</option><option>₹2,000+</option></select></label>
+      <button class="btn btn-p" type="submit">I'm in! Start my challenge →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><a href="index.html" class="logo"><i>🛒</i>CartWise</a><p>Shop smart. Spend less. Eat better.</p></div>
+    <div><h5>Campaign</h5><a href="#how">How to join</a><a href="#social">Instagram &amp; X</a><a href="#plan">Content plan</a></div>
+    <div><h5>CartWise</h5><a href="index.html">Website</a><a href="app/index.html">Launch app</a><a href="index.html#events">Events</a></div>
+    <div><h5>Follow</h5><a href="#social">📸 @cartwise.in</a><a href="#social">𝕏 @CartWiseIN</a></div>
+  </div>
+  <div class="copy">© 2026 CartWise · #ShopSmartChallenge · Social metrics shown are campaign mock-ups</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const SITE = location.href.split('campaign.html')[0];
+  const TEXT = "I'm taking the #ShopSmartChallenge 🏆 Saving ₹500 on groceries this December with @CartWiseIN – AI that finds the cheapest basket across 4 apps! Join me 👉";
+  function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+  function shareX(){window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(TEXT)+'&url='+encodeURIComponent(SITE+'campaign.html'),'_blank')}
+  function shareReddit(){window.open('https://www.reddit.com/submit?url='+encodeURIComponent(SITE+'campaign.html')+'&title='+encodeURIComponent('Took the #ShopSmartChallenge: an AI app that finds the cheapest grocery basket across BigBasket, Blinkit, JioMart & DMart'),'_blank')}
+  function shareWA(){window.open('https://wa.me/?text='+encodeURIComponent(TEXT+' '+SITE+'campaign.html'),'_blank')}
+  function copyCaption(){
+    const cap="Your groceries are costing you more than they should 😳 This December, let CartWise AI find your cheapest basket + healthier swaps. Save ₹500, post your screenshot, tag 3 friends 👇\n\n#ShopSmartChallenge #CartWise #SaveMoney #StudentLife #HealthyEating #AIforGood";
+    navigator.clipboard.writeText(cap).then(()=>toast('📋 Caption copied. Paste it into Instagram!'),()=>toast('Copy failed. Please select the caption manually.'));
+  }
+  let liked=false;
+  function like(){liked=!liked;document.getElementById('heart').textContent=liked?'❤️':'🤍';document.getElementById('likes').textContent=liked?'2,149':'2,148'}
+  function follow(b,id){const on=b.textContent==='Follow';b.textContent=on?'Following':'Follow';b.className=on?'btn btn-o':'btn btn-p';b.style.cssText='padding:7px 18px;font-size:13px;margin-top:8px';if(on)toast('📸 Thanks for following @cartwise.in!')}
+  document.querySelectorAll('#poll div').forEach(d=>d.onclick=()=>{
+    document.querySelectorAll('#poll div').forEach(x=>{x.querySelector('i').style.width=x.dataset.p+'%';x.querySelector('span').textContent=x.querySelector('span').textContent.replace(/ · \d+%$/,'')+' · '+x.dataset.p+'%'});
+    d.style.background='rgba(29,155,240,.1)';
+    document.querySelectorAll('#poll div').forEach(x=>x.onclick=null);
+  });
+  const end=new Date('2026-12-01T00:00:00+05:30');
+  function tick(){
+    let s=Math.max(0,(end-new Date())/1000);const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),Math.floor(s%60)];
+    document.querySelectorAll('#timer b').forEach((b,i)=>b.textContent=String(v[i]).padStart(2,'0'));
+  }
+  tick();setInterval(tick,1000);
+  const parts=document.getElementById('parts');
+  parts.textContent=(1204+JSON.parse(localStorage.getItem('cw_ch')||'[]').length).toLocaleString('en-IN');
+  document.getElementById('chForm').addEventListener('submit',e=>{
+    e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+    const l=JSON.parse(localStorage.getItem('cw_ch')||'[]');l.push(d);localStorage.setItem('cw_ch',JSON.stringify(l));
+    parts.textContent=(1204+l.length).toLocaleString('en-IN');e.target.reset();
+    toast('🏆 You\'re in, '+d.name.split(' ')[0]+'! Post with #ShopSmartChallenge to compete.');
+  });
+</script>
+<script src="data.js"></script>
+<script src="chatbot.js" data-base=""></script>
+</body>
+</html>
