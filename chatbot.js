@@ -4,8 +4,9 @@
   const D = window.CW_DATA;
 
   const css = `
-  .cw-bot-btn{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;
-    background:linear-gradient(135deg,#16a34a,#0d9488);color:#fff;font-size:28px;box-shadow:0 10px 30px rgba(22,163,74,.45);z-index:9998;transition:transform .2s}
+  .cw-bot-btn{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;
+    background:linear-gradient(135deg,#16a34a,#0d9488);color:#fff;font-size:28px;display:grid;place-items:center;padding:0;box-shadow:0 10px 30px rgba(22,163,74,.45);z-index:9998;transition:transform .2s}
+  .cw-bot-btn img{width:62%;height:62%;border-radius:10px;display:block}
   .cw-bot-btn:hover{transform:scale(1.08)}
   .cw-bot-badge{position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;font:700 11px/20px Inter,sans-serif;width:20px;height:20px;border-radius:50%}
   .cw-bot{position:fixed;right:22px;bottom:96px;width:370px;max-width:calc(100vw - 30px);height:540px;max-height:calc(100vh - 120px);
@@ -13,7 +14,8 @@
   .cw-bot.open{display:flex;animation:cwUp .25s ease}
   @keyframes cwUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
   .cw-bot-head{background:linear-gradient(135deg,#16a34a,#0d9488);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
-  .cw-bot-av{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:22px}
+  .cw-bot-av{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:22px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+  .cw-bot-av img{width:100%;height:100%;display:block}
   .cw-bot-head b{display:block;font-size:15px}.cw-bot-head small{opacity:.85;font-size:12px}
   .cw-bot-x{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
   .cw-bot-body{flex:1;overflow-y:auto;padding:16px;background:#f8fafc;display:flex;flex-direction:column;gap:10px}
@@ -41,12 +43,12 @@
   const btn = document.createElement("button");
   btn.className = "cw-bot-btn";
   btn.setAttribute("aria-label", "Chat with Cara");
-  btn.innerHTML = '🛒<span class="cw-bot-badge">1</span>';
+  btn.innerHTML = `<img src="${base}logo.svg" alt="CartWise" /><span class="cw-bot-badge">1</span>`;
 
   const box = document.createElement("div");
   box.className = "cw-bot";
   box.innerHTML = `
-    <div class="cw-bot-head"><div class="cw-bot-av">🤖</div><div><b>Cara · CartWise Assistant</b><small>● Online – replies instantly</small></div>
+    <div class="cw-bot-head"><div class="cw-bot-av"><img src="${base}logo.svg" alt="CartWise" /></div><div><b>Cara · CartWise Assistant</b><small>● Online – replies instantly</small></div>
     <button class="cw-bot-x" aria-label="Close">×</button></div>
     <div class="cw-bot-body"></div>
     <form class="cw-bot-foot"><input placeholder="Ask me anything… e.g. price of milk" /><button type="submit">➤</button></form>`;
@@ -113,7 +115,7 @@
     { k: ["instagram", "twitter", " x ", "social", "follow", "insta"], a: () => [`Follow us for deals and challenges:<br>📸 Instagram: <b>@cartwise.in</b><br>𝕏: <b>@CartWiseIN</b><br><a href="${base}campaign.html">See our campaign page →</a>`, ["Join the challenge"]] },
     { k: ["privacy", "data", "safe", "secure"], a: () => ["Your privacy matters. We never sell personal data. Insights shared with brands are aggregated and anonymised, and you can delete your account anytime.", MAIN] },
     { k: ["team", "founder", "who made", "who built"], a: () => [`CartWise was founded by <b>Zakariya Bhat</b>, an MBA student in AI &amp; Data Analytics. <a href="${base}index.html#team">Meet the team →</a>`, MAIN] },
-    { k: ["contact", "email", "phone", "support", "help"], a: () => ["📧 hello@cartwise.in<br>📞 +91 98765 43210<br>Or just keep chatting with me!", MAIN] },
+    { k: ["contact", "email", "phone", "support", "help", "address", "office"], a: () => ["📧 hello@cartwise.in<br>🛟 support@cartwise.in<br>📞 +91 98765 43210 (Mon–Sat, 9 AM–7 PM)<br>📍 Room 27.309, Innovation Hub, Bengaluru 560038<br><i>(Demo contact details)</i>", MAIN] },
     { k: ["thank", "thanks", "great", "awesome", "cool", "nice"], a: () => ["You're welcome! 💚 Happy smart shopping!", MAIN] },
     { k: ["bye", "goodbye", "see you"], a: () => ["Bye! 👋 Come back anytime to save more.", null] }
   ];

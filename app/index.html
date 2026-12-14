@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#16a34a" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <title>CartWise App · Smart grocery basket optimiser</title>
+<link rel="icon" type="image/svg+xml" href="../logo.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="app.css" />
@@ -14,7 +15,11 @@
 <body>
 
 <aside class="side">
-  <a class="logo" href="../index.html"><i>🛒</i>CartWise</a>
+  <a class="logo" href="../index.html">
+    <img src="../logo.svg" alt="CartWise logo" />
+    <span>Cart<em>Wise</em></span>
+    <span class="badge">AI</span>
+  </a>
   <h1>AI that finds your cheapest, healthiest grocery basket.</h1>
   <p>Try it: type a list like <b>"2 doodh, 1kg aloo, bread, eggs, maggi, coke"</b> and press <b>Add</b>.</p>
   <ul>
@@ -25,11 +30,23 @@
     <li>🔔 Price-drop alerts · 🤖 Cara chat assistant</li>
   </ul>
   <p><a href="../index.html">← Back to website</a> · <a href="../campaign.html">#ShopSmartChallenge</a></p>
+  <div class="side-contact">
+    <b>Support &amp; Contact (Demo)</b>
+    <div>📧 <a href="mailto:support@cartwise.in">support@cartwise.in</a></div>
+    <div>📞 <a href="tel:+919876543210">+91 98765 43210</a></div>
+    <div>📍 Room 27.309, Innovation Hub, Bengaluru</div>
+  </div>
 </aside>
 
 <div class="device"><div class="app">
   <div class="ahead">
-    <div class="r"><h2>🛒 CartWise</h2><span class="pill" id="hCount">0 items</span></div>
+    <div class="r">
+      <div class="ahead-brand">
+        <img src="../logo.svg" alt="CartWise" />
+        <div><h2>CartWise</h2><small>AI Basket Saver</small></div>
+      </div>
+      <span class="pill" id="hCount">0 items</span>
+    </div>
     <div class="sum">
       <div><small>Best basket total</small><b id="hTotal">₹0</b></div>
       <div class="sv"><small>You save</small><b id="hSave">₹0</b></div>
@@ -41,7 +58,7 @@
     <section class="tab on" id="t-list">
       <div class="card">
         <h3>✍️ Type your list <small>English or Hinglish</small></h3>
-        <textarea id="nl" placeholder="e.g. 2 doodh, 1kg aloo, bread, eggs, maggi, coke"></textarea>
+        <textarea id="nl" placeholder="e.g. 2 doodh, 1kg aloo, bread, eggs, maggi, coke (press Enter to add)"></textarea>
         <div class="brow">
           <button class="btn bp" id="addNl">✨ Add with AI</button>
           <button class="btn bo" id="sample">📋 Sample list</button>
@@ -60,6 +77,7 @@
         <div id="list"></div>
       </div>
       <button class="btn bp" style="width:100%;padding:14px;font-size:15px" onclick="go('compare')">Find my cheapest basket →</button>
+      <p class="hint" style="text-align:center">Demo prices · Support: <a href="mailto:support@cartwise.in" style="color:var(--g);font-weight:600">support@cartwise.in</a></p>
     </section>
 
     <!-- COMPARE -->
@@ -99,6 +117,16 @@
         <div id="alerts" style="margin-top:8px"></div>
       </div>
       <div class="card"><h3>🏦 Savings tracker <small id="totSaved"></small></h3><div id="hist"></div></div>
+      <div class="card">
+        <h3>🛟 Support &amp; Contact <small>Demo details</small></h3>
+        <div class="support-list">
+          <div>📧 Support: <a href="mailto:support@cartwise.in">support@cartwise.in</a></div>
+          <div>🤝 Partnerships: <a href="mailto:hello@cartwise.in">hello@cartwise.in</a></div>
+          <div>📞 Phone / WhatsApp: <a href="tel:+919876543210">+91 98765 43210</a></div>
+          <div>📍 Room 27.309, Innovation Hub, Bengaluru 560038</div>
+        </div>
+        <div class="brow"><button class="btn bo" type="button" onclick="window.CWBot && window.CWBot.open()">🤖 Chat with Cara</button><a class="btn bp" style="text-align:center;text-decoration:none" href="../index.html#contact">Website →</a></div>
+      </div>
     </section>
   </div>
 

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="cwGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="cwSpark" x1="38" y1="10" x2="54" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#cwGrad)"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <!-- Smart sparkle -->
+  <path d="M46 11L47.8 15.2L52 17L47.8 18.8L46 23L44.2 18.8L40 17L44.2 15.2L46 11Z" fill="url(#cwSpark)"/>
+  <!-- Cart body -->
+  <path d="M13 18H19.2L23.8 39.2C24.1 40.6 25.3 41.6 26.8 41.6H45.2C46.6 41.6 47.8 40.7 48.2 39.4L52 25.6H21" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Checkmark / leaf inside cart -->
+  <path d="M29 33L33.5 37L42 28.5" stroke="#bbf7d0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wheels -->
+  <circle cx="27" cy="49" r="3.4" fill="#ffffff"/>
+  <circle cx="44" cy="49" r="3.4" fill="#ffffff"/>
+</svg>

@@ -279,6 +279,9 @@
     render();
     if (added.length) toast(`✨ AI added ${added.length} item${added.length > 1 ? "s" : ""} to your list`);
   };
+  $("nl").addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("addNl").click(); }
+  });
   $("sample").onclick = () => {
     state.list = [];
     parseList("2 doodh, 12 eggs, bread, 1kg aloo, pyaz, tamatar, atta, toor dal, rice, sugar, oil, 2 maggi, coke, chips, banana");
